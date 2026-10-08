@@ -497,3 +497,285 @@ Outlook
 ```
 
 ![SaaS](../../labs/week-01/images/15-saas.png)
+
+---
+
+# Session 02 — Azure Architecture and Services
+
+Cette deuxième session était consacrée à la découverte de l'architecture Azure, de ses principaux services et des mécanismes de sécurité associés.
+
+L'objectif était de comprendre l'organisation de la plateforme et d'identifier les services qui seront utilisés dans les prochains labs.
+
+## 1. Architecture Azure
+
+Azure repose sur deux grandes composantes : une infrastructure physique et une infrastructure de gestion.
+
+### Infrastructure physique
+
+- **Region** : emplacement géographique hébergeant un ou plusieurs datacenters Azure.
+- **Availability Zone** : ensemble de datacenters physiquement séparés au sein d'une région, disposant d'infrastructures indépendantes.
+- **Region Pair** : association de régions permettant d'améliorer la résilience face aux incidents régionaux.
+
+La répartition des ressources entre plusieurs zones ou régions permet d'améliorer la disponibilité, mais implique des configurations et potentiellement des coûts supplémentaires.
+
+### Infrastructure de gestion
+
+L'organisation logique d'Azure repose sur la hiérarchie suivante :
+
+```text
+Microsoft Entra Tenant
+        |
+Management Groups
+        |
+Subscriptions
+        |
+Resource Groups
+        |
+Resources
+```
+
+- **Tenant** : environnement d'identité Microsoft Entra ID.
+- **Management Group** : permet d'organiser plusieurs abonnements et d'appliquer des stratégies communes.
+- **Subscription** : périmètre de gestion, de facturation et de contrôle d'accès.
+- **Resource Group** : regroupement logique de ressources Azure.
+- **Resource** : élément déployé dans Azure, comme une VM, un VNet ou un Storage Account.
+
+Une ressource appartient à un seul Resource Group à la fois.
+
+La suppression d'un Resource Group entraîne la suppression des ressources qu'il contient.
+
+Les autorisations et stratégies attribuées à un niveau supérieur peuvent être héritées par les niveaux inférieurs.
+
+## 2. Principaux services Azure
+
+### Compute
+
+Azure propose plusieurs solutions d'exécution :
+
+| Service | Utilisation |
+|---|---|
+| Azure Virtual Machines | Machines virtuelles IaaS |
+| Azure App Service | Hébergement managé d'applications web et d'API |
+| Azure Container Instances | Exécution de conteneurs |
+| Azure Container Apps | Applications conteneurisées avec mise à l'échelle |
+| Azure Kubernetes Service | Orchestration de conteneurs |
+| Azure Functions | Exécution serverless déclenchée par des événements |
+
+Les machines virtuelles offrent davantage de contrôle sur le système d'exploitation, mais impliquent aussi davantage de responsabilités d'administration et de sécurité.
+
+### Networking
+
+Les principaux composants réseau sont :
+
+- **Virtual Network (VNet)** : réseau virtuel privé Azure.
+- **Subnet** : segmentation d'un VNet.
+- **Public IP** : exposition potentielle d'une ressource vers Internet.
+- **Private IP** : communication privée entre ressources.
+- **Network Security Group (NSG)** : filtrage des communications entrantes et sortantes.
+- **VNet Peering** : interconnexion privée de réseaux virtuels.
+- **VPN Gateway** : connectivité chiffrée entre réseaux.
+- **ExpressRoute** : connectivité privée dédiée vers Microsoft Azure.
+- **Azure DNS** : gestion de zones et d'enregistrements DNS.
+
+Ces composants seront étudiés plus précisément dans les labs réseau.
+
+### Storage
+
+Azure propose plusieurs services de stockage :
+
+| Service | Fonction |
+|---|---|
+| Blob Storage | Stockage d'objets |
+| Azure Files | Partages de fichiers SMB/NFS |
+| Azure Disks | Disques des machines virtuelles |
+| Azure Queue Storage | Messages pour traitements asynchrones |
+| Azure Table Storage | Stockage NoSQL |
+
+Les principales options de redondance sont :
+
+- **LRS** : réplication locale.
+- **ZRS** : réplication entre zones de disponibilité.
+- **GRS** : réplication vers une région secondaire.
+- **GZRS** : combinaison de redondance interzone et géographique.
+
+Le choix dépend des exigences de disponibilité, de résilience et de coût.
+
+## 3. Microsoft Entra ID
+
+Microsoft Entra ID est le service Microsoft chargé de la gestion des identités et des accès.
+
+Ses principales fonctionnalités comprennent :
+
+- l'authentification ;
+- le Single Sign-On (SSO) ;
+- l'authentification multifacteur (MFA) ;
+- la gestion des utilisateurs et des groupes ;
+- la gestion des applications ;
+- l'intégration avec les appareils et les politiques d'accès.
+
+![Microsoft Entra ID Ecosystem](../../labs/week-01/images/16-entra-id-ecosystem.png)
+
+### Intégration avec Active Directory
+
+Microsoft Entra Connect permet de synchroniser des identités provenant d'un Active Directory local vers Microsoft Entra ID.
+
+Microsoft Entra Domain Services fournit des fonctionnalités de domaine managées, notamment LDAP, Kerberos/NTLM et Group Policy.
+
+![Microsoft Entra Identity Sync](../../labs/week-01/images/17-entra-identity-sync.png)
+
+## 4. Authentification et contrôle d'accès
+
+### Méthodes d'authentification
+
+Les principales méthodes étudiées sont :
+
+- **Password** : authentification par mot de passe.
+- **MFA** : utilisation de plusieurs facteurs d'authentification.
+- **Passwordless** : connexion sans mot de passe, notamment via FIDO2, Windows Hello ou Microsoft Authenticator.
+
+![Authentication Methods](../../labs/week-01/images/18-authentication-methods.png)
+
+### External Identities
+
+Microsoft Entra External ID permet de gérer l'accès d'utilisateurs externes.
+
+Trois scénarios ont été présentés :
+
+- **B2B Collaboration** : collaboration avec des utilisateurs invités.
+- **B2B Direct Connect** : collaboration entre tenants, notamment via les canaux Teams partagés.
+- **External ID for Customers** : gestion des identités des utilisateurs d'applications destinées aux clients.
+
+![External Identities](../../labs/week-01/images/19-external-identities.png)
+
+### Conditional Access
+
+L'accès conditionnel permet d'évaluer une connexion à partir de plusieurs signaux :
+
+- identité ou groupe ;
+- localisation ;
+- appareil ;
+- application ;
+- niveau de risque.
+
+En fonction de ces informations, Microsoft Entra ID peut autoriser l'accès, exiger une authentification supplémentaire ou bloquer la connexion.
+
+![Conditional Access](../../labs/week-01/images/20-conditional-access.png)
+
+Exemples de stratégies :
+
+- imposer le MFA aux comptes administrateurs ;
+- limiter l'accès à certaines applications ;
+- exiger des appareils conformes ;
+- bloquer les connexions jugées risquées.
+
+![Conditional Access Scenarios](../../labs/week-01/images/21-conditional-access-scenarios.png)
+
+### Azure RBAC
+
+Azure Role-Based Access Control permet d'attribuer des permissions à des identités sur un périmètre précis.
+
+Les scopes principaux sont :
+
+```text
+Management Group
+       |
+Subscription
+       |
+Resource Group
+       |
+Resource
+```
+
+Les permissions sont héritées des scopes parents.
+
+Le principe du moindre privilège consiste à attribuer uniquement les autorisations nécessaires à une identité.
+
+**Distinction importante :**
+
+- Microsoft Entra ID : gestion des identités et de l'authentification.
+- Azure RBAC : gestion des autorisations sur les ressources Azure.
+
+## 5. Principes fondamentaux de sécurité
+
+### Zero Trust
+
+Le modèle Zero Trust repose sur trois principes :
+
+1. Vérifier explicitement les demandes d'accès.
+2. Appliquer le principe du moindre privilège.
+3. Partir du principe qu'une compromission est possible.
+
+Une ressource présente sur un réseau interne ne doit pas être considérée comme automatiquement fiable.
+
+### Defense in Depth
+
+La défense en profondeur consiste à protéger un environnement avec plusieurs couches de sécurité :
+
+```text
+Physical Security
+       |
+Identity & Access
+       |
+Perimeter
+       |
+Network
+       |
+Compute
+       |
+Application
+       |
+Data
+```
+
+L'objectif est de limiter la progression d'une attaque lorsqu'une couche de protection est compromise.
+
+## 6. Encryption and Azure Key Vault
+
+Deux formes de chiffrement sont essentielles :
+
+- **Encryption at Rest** : protection des données stockées.
+- **Encryption in Transit** : protection des données pendant leur transmission.
+
+Azure Key Vault permet de centraliser la gestion :
+
+- des secrets ;
+- des clés de chiffrement ;
+- des certificats.
+
+L'objectif est notamment d'éviter de stocker des informations sensibles directement dans le code des applications.
+
+![Encryption and Key Management](../../labs/week-01/images/22-encryption-key-management.png)
+
+## 7. Microsoft Defender for Cloud
+
+Microsoft Defender for Cloud permet de surveiller et d'améliorer la posture de sécurité des environnements Cloud.
+
+Ses principales fonctions sont :
+
+- évaluer les configurations et les vulnérabilités ;
+- proposer des recommandations de sécurité ;
+- détecter certaines menaces ;
+- centraliser les alertes ;
+- contribuer au suivi de la conformité.
+
+Il constitue un outil intéressant pour les futurs audits de configuration Azure.
+
+---
+
+## Points essentiels retenus
+
+Cette session m'a permis de mieux identifier les composants qui constituent un environnement Microsoft Azure.
+
+Les éléments les plus importants pour la suite du projet sont :
+
+- la hiérarchie Tenant / Subscription / Resource Group / Resource ;
+- les réseaux virtuels et les mécanismes de filtrage ;
+- Microsoft Entra ID et Azure RBAC ;
+- les rôles, permissions et scopes ;
+- les services de stockage ;
+- la gestion des secrets avec Azure Key Vault ;
+- les principes Zero Trust et Least Privilege.
+
+Ces connaissances serviront de base aux prochains exercices pratiques.
+
+La prochaine étape consiste à manipuler réellement Azure pour comprendre la création, la configuration, les dépendances et les permissions des ressources.
