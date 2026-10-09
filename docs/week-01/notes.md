@@ -779,3 +779,49 @@ Les éléments les plus importants pour la suite du projet sont :
 Ces connaissances serviront de base aux prochains exercices pratiques.
 
 La prochaine étape consiste à manipuler réellement Azure pour comprendre la création, la configuration, les dépendances et les permissions des ressources.
+
+---
+
+# Session 03 — Guided Project : Azure CLI
+
+## Objectif
+
+Prendre en main Azure Cloud Shell et Azure CLI pour gérer le cycle de vie des ressources Azure depuis un terminal Bash.
+
+**Projet Microsoft Learn :** [Manage Azure resources with Cloud Shell and Azure CLI](https://learn.microsoft.com/en-us/training/modules/guided-project-manage-resources-cloud-shell-cli/)
+
+## Manipulations
+
+- Ouverture d'Azure Cloud Shell en mode Bash sans stockage persistant.
+- Vérification de l'abonnement Azure for Students.
+- Création d'un Resource Group.
+- Création et consultation de comptes de stockage.
+- Application de tags aux ressources.
+- Utilisation de requêtes JMESPath pour filtrer les résultats.
+- Étude du nettoyage des ressources avec Azure CLI.
+
+![Azure CLI Guided Project](../../labs/week-01/images/23-azure-cli-guided-project.png)
+
+## Difficultés rencontrées
+
+| Erreur | Cause identifiée | Solution |
+|---|---|---|
+| `SubscriptionNotFound` | Fournisseur `Microsoft.Storage` non enregistré | Enregistrement avec `az provider register` |
+| `RequestDisallowedByAzure` | Régions `northeurope` et `francecentral` interdites par Azure Policy | Utilisation de `switzerlandnorth` |
+| `StorageAccountAlreadyTaken` | Nom de stockage indisponible | Génération d'un nouveau nom unique |
+
+L'abonnement Azure for Students était limité aux régions suivantes :
+
+- `denmarkeast`
+- `norwayeast`
+- `switzerlandnorth`
+- `austriaeast`
+- `italynorth`
+
+## Bilan
+
+Le projet guidé m'a permis de manipuler les ressources Azure depuis la ligne de commande et de découvrir plusieurs contraintes réelles liées aux abonnements Cloud : Azure Policy, Resource Providers et unicité des noms.
+
+Les commandes sont documentées dans `docs/week-01/commands.md`.
+
+**Prochaine étape :** construire mon propre lab Azure avec un réseau virtuel, un sous-réseau et une VM Linux accessible en SSH.
