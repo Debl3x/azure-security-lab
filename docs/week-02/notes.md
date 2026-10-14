@@ -160,4 +160,28 @@ Cette session comprend des exercices de **création de VNets**, de **résolution
 - [Exercice 01 — Design and implement a virtual network](../../labs/week-02/networking-fundamentals/exercise-01-vnets.md)
 - [Exercice 02 — Private DNS & VNet Peering](../../labs/week-02/networking-fundamentals/exercise-02-dns-peering.md)
 
-**Prochaine étape :** *Configure Secure Access to Workloads with Azure Virtual Networking Services*, puis Microsoft Entra ID.
+---
+
+### Session 02 — Guided Project : Secure Access to Workloads
+
+**Projet Microsoft Learn :** *Configure Secure Access to Workloads with Azure Virtual Networking Services*.
+
+## Objectif
+
+Sécuriser les communications de workloads Azure au moyen des services réseau natifs.
+
+**Manipulations :**
+
+- Création de `app-vnet` et `hub-vnet`, puis configuration du peering.
+- Déploiement de deux VM et configuration d'un **ASG** et d'un **NSG**.
+- Mise en place d'**Azure Firewall** et de règles applicatives / réseau.
+- Création d'une **route personnalisée** pour le trafic sortant.
+- Configuration d'une **Private DNS Zone**, de son lien VNet et de ses enregistrements.
+
+**Lab documenté :** [Exercice 03 — Guided Project : Secure Access to Workloads](../../labs/week-02/networking-fundamentals/exercise-03-secure-workloads.md).
+
+## Bilan
+
+Ce Guided Project m'a permis de combiner segmentation, filtrage, routage et DNS privé dans une architecture Azure. Les tests fonctionnels restent à effectuer séparément.
+
+**Prochaine étape :** Microsoft Entra ID.
