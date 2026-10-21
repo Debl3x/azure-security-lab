@@ -30,4 +30,22 @@ Cette session est consacrée à la gestion des autorisations sur les ressources 
 
 ---
 
-**Suite de la semaine 03 :** Managed Identities — à documenter lors de la prochaine session.
+### Session 02 — Implement access management for Azure resources
+
+**Support :** Microsoft Learn — *Implement access management for Azure resources*.  
+**Cours détaillé :** [Implement access management for Azure resources](access-management.md).  
+**Travaux pratiques :** aucun exercice pour ce module.
+
+Cette deuxième session approfondit l'attribution des permissions Azure et présente la gestion des identités applicatives et des accès à Azure Key Vault.
+
+**Notions étudiées :**
+
+- attribution de rôles et création de rôles Azure personnalisés ;
+- Managed Identities **system-assigned** et **user-assigned** ;
+- affectation de permissions RBAC aux identités managées pour accéder à d'autres ressources ;
+- permissions par défaut des utilisateurs **Member** et **Guest** dans Entra ID ;
+- modèles d'accès à Key Vault : **Access Policies** et **Azure RBAC** ;
+- permissions sur les clés, les secrets et les certificats ;
+- consultation d'un secret Key Vault depuis le portail ou via des outils de script (présentés dans le cours).
+
+**Bilan :** cette session apporte les bases nécessaires pour comprendre les accès entre services Azure et le contrôle des permissions sur Key Vault, sans configuration pratique réalisée.
