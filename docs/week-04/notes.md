@@ -21,3 +21,16 @@ Cette session porte sur la sécurisation des comptes de stockage, le contrôle d
 - Microsoft Defender for Storage : surveillance de l'activité, analyse antimalware, contexte des données sensibles, couverture et acheminement des alertes.
 
 **Bilan :** ce cours relie les contrôles d'accès, le périmètre réseau et la détection. Les procédures et validations décrites dans Microsoft Learn restent des éléments théoriques de la session : aucun Storage Account, rôle RBAC, endpoint privé ou plan Defender n'est présenté ici comme configuré ou testé personnellement.
+
+---
+
+### Session 02 — Guided Project : Share files securely
+
+**Support :** Microsoft Learn — [*Guided Project: Share files securely*](https://learn.microsoft.com/en-us/training/modules/guided-project-share-files-securely/).  
+**Travaux pratiques :** [Exercice 01 — Share files securely](../../labs/week-04/azure-storage/exercise-01-share-files-securely.md).
+
+Ce Guided Project met en pratique la création d'un **container Blob privé**, l'utilisation d'une **stored access policy** et d'une **SAS en lecture seule** pour partager temporairement un rapport fictif avec un partenaire.
+
+**Vérifications réalisées :** accès anonyme refusé (`PublicAccessNotPermitted`), lecture autorisée avec la SAS, puis ancien lien refusé (`AuthenticationFailed`) après suppression de la politique.
+
+Une règle **Lifecycle management** ciblant `partner-drop/` est préparée pour supprimer les blobs après 30 jours sans modification. Son enregistrement et son exécution ne sont pas visibles dans les captures.
