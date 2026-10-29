@@ -34,3 +34,27 @@ Ce Guided Project met en pratique la création d'un **container Blob privé**, l
 **Vérifications réalisées :** accès anonyme refusé (`PublicAccessNotPermitted`), lecture autorisée avec la SAS, puis ancien lien refusé (`AuthenticationFailed`) après suppression de la politique.
 
 Une règle **Lifecycle management** ciblant `partner-drop/` est préparée pour supprimer les blobs après 30 jours sans modification. Son enregistrement et son exécution ne sont pas visibles dans les captures.
+
+---
+
+### Session 03 — Guided Project: Deploy a Static Website with Azure Blob Storage
+
+**Support :** Guided Project — *Deploy a Static Website with Azure Blob Storage*.  
+**Travaux pratiques :** [Exercice 02 — Deploy a Static Website with Azure Blob Storage](../../labs/week-04/azure-storage/exercise-02-deploy-static-website.md).
+
+Ce projet pratique utilise le compte de stockage `stgpstaticsitead1` et le container spécial `$web` pour publier des pages HTML. Le site statique est activé avec `index.html` comme document d'accueil et `404.html` comme document d'erreur.
+
+**Vérifications réalisées :** affichage de la page **Version 1**, affichage de la page 404 personnalisée pour une adresse inexistante, puis affichage de la page **Version 2** après remplacement de `index.html`. Les captures ne documentent pas le nettoyage des ressources.
+
+---
+
+### Session 04 — Secure Azure Key Vault
+
+**Support :** cours théorique transmis dans `4.4.zip`.  
+**Cours détaillé :** [Sécurité d'Azure Key Vault](key-vault-security.md).  
+**Travaux pratiques :** aucune manipulation Azure documentée pour cette session.
+
+Le cours traite du choix entre **Standard** et **Premium**, de **soft delete** et **purge protection**, du contrôle de conformité avec **Azure Policy**, puis de la séparation entre **control plane** et **data plane**. Il compare les modèles d'autorisation, les rôles **Azure RBAC**, l'élévation temporaire via **PIM** et plusieurs modèles d'accès réseau : pare-feu IP, service endpoints, private endpoints et périmètre de sécurité réseau.
+
+**Bilan :** ces procédures sont des éléments du support de cours. Les illustrations fournies ne montrent pas de coffre déployé ou de configuration Key Vault réalisée personnellement.
+
