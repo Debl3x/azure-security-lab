@@ -312,17 +312,17 @@ Cette partie combine le retour d'expérience du déploiement AzureGoat et un aud
 
 Les tentatives de déploiement du modèle officiel et de son fork sont documentées dans les [notes de semaine 5](docs/week-05/notes.md). Le déploiement complet a été bloqué par les restrictions régionales de l'abonnement Azure for Students et d'Azure Automation.
 
-## Semaine 6 — Audit statique du Terraform AzureGoat
+## Semaine 6 — Audit Terraform et transition vers les exercices hébergés
 
-Analyser les deux versions de Terraform avec Checkov, puis vérifier manuellement les contrôles liés au stockage Blob, au réseau et à la portée des rôles Azure RBAC. Les [sources Terraform épinglées](terraform/azuregoat/README.md) servent de référence commune.
+**Première moitié de semaine.** Auditer les deux configurations Terraform d'AzureGoat à partir des [sources épinglées](terraform/azuregoat/README.md). Utiliser Checkov et une revue du code pour documenter trois constats sur le stockage, le réseau ou les permissions. Retester au moins une correction sur une copie locale.
 
-**Livrable** — Un relevé de trois constats avec le fichier concerné, le risque et la correction proposée. Les résultats Checkov servent de point de départ à la revue.
+**Deuxième moitié de semaine.** Commencer les exercices hébergés pour poursuivre la pratique malgré les restrictions rencontrées sur Azure for Students. Choisir un premier exercice de l'[Advent of Cyber 2026](https://tryhackme.com/adventofcyber26), lancé le 1er décembre.
 
-## Semaine 7 — Remédiation et retest
+## Semaine 7 — Exercices pratiques et bilan Cloud
 
-Appliquer les corrections retenues à une copie de travail, puis relancer Checkov avec la même version. Vérifier manuellement les changements que le scanner ne couvre pas.
+Sélectionner des activités gratuites de [TryHackMe Advent of Cyber](https://tryhackme.com/adventofcyber26) et de [HTB Academy Tier 0](https://help.hackthebox.com/en/articles/12256202-introduction-to-htb-academy). Privilégier les exercices qui recoupent les sujets du projet, notamment le réseau, les accès ou l'analyse de journaux, selon le catalogue disponible.
 
-**Livrable** — Un rapport final avec le comparatif avant/après, les contrôles revérifiés et les limites de l'analyse statique. La validation se déroule en local, sans portail Azure, compte cloud ou déploiement.
+**Livrable** — Un bilan court avec les résultats de l'audit et du retest Terraform, les exercices effectivement terminés et les liens concrets avec les contrôles de sécurité cloud étudiés.
 
 ---
 
