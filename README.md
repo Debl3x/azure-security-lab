@@ -2,12 +2,12 @@
 
 Projet réalisé dans le cadre de mon **Master 2 Cybersécurité**.
 
-L'objectif de ce projet est de découvrir progressivement l'environnement **Microsoft Azure**, de comprendre ses principaux mécanismes de sécurité, puis d'appliquer ces connaissances à des scénarios de **Cloud Pentesting**.
+L'objectif de ce projet est de découvrir progressivement l'environnement **Microsoft Azure**, de comprendre ses principaux mécanismes de sécurité, puis d'appliquer ces connaissances à un **audit de sécurité cloud**.
 
 Le projet est organisé en deux phases :
 
 - **Bloc 1 — Azure & Cloud Security : 5 octobre → 30 octobre 2026**
-- **Bloc 2 — Cloud Pentesting : 30 novembre → 18 décembre 2026**
+- **Bloc 2 — Audit et durcissement Cloud : 30 novembre → 18 décembre 2026**
 
 Entre les deux périodes, le projet est mis en pause en raison des cours.
 
@@ -302,136 +302,27 @@ Retest
 
 ---
 
-# Bloc 2 — Cloud Pentesting
+# Bloc 2 — Audit et durcissement Cloud
 
 **Période : 30 novembre → 18 décembre 2026**
 
-La deuxième partie du projet est principalement pratique.
-
-L'objectif est de passer progressivement de l'administration et de la sécurisation d'Azure à l'identification et l'exploitation de mauvaises configurations Cloud dans un environnement contrôlé.
-
----
+Cette partie combine le retour d'expérience du déploiement AzureGoat et un audit local de son infrastructure Terraform.
 
 ## Semaine 5 — AzureGoat
 
-Déploiement et découverte d'AzureGoat.
+Les tentatives de déploiement du modèle officiel et de son fork sont documentées dans les [notes de semaine 5](docs/week-05/notes.md). Le déploiement complet a été bloqué par les restrictions régionales de l'abonnement Azure for Students et d'Azure Automation.
 
-Les scénarios sont étudiés sans consulter immédiatement leurs solutions.
+## Semaine 6 — Audit statique du Terraform AzureGoat
 
-Méthodologie :
+Analyser les deux versions de Terraform avec Checkov, puis vérifier manuellement les contrôles liés au stockage Blob, au réseau et à la portée des rôles Azure RBAC. Les [sources Terraform épinglées](terraform/azuregoat/README.md) servent de référence commune.
 
-```text
-Application
-    │
-    ▼
-Reconnaissance
-    │
-    ▼
-Vulnerability
-    │
-    ▼
-Initial Access
-    │
-    ▼
-Azure Identity
-    │
-    ▼
-Permissions
-    │
-    ▼
-Azure Resources
-    │
-    ▼
-Privilege Escalation
-```
+**Livrable** — Un relevé de trois constats avec le fichier concerné, le risque et la correction proposée. Les résultats Checkov servent de point de départ à la revue.
 
-Les recherches infructueuses sont également documentées afin de conserver une trace du raisonnement suivi.
+## Semaine 7 — Remédiation et retest
 
----
+Appliquer les corrections retenues à une copie de travail, puis relancer Checkov avec la même version. Vérifier manuellement les changements que le scanner ne couvre pas.
 
-## Semaine 6 — Attack Paths
-
-Poursuite des scénarios AzureGoat avec une attention particulière portée aux chemins d'attaque.
-
-Chaque scénario est documenté selon le modèle :
-
-```text
-Entry Point
-    │
-    ▼
-Vulnerability
-    │
-    ▼
-Azure Resource
-    │
-    ▼
-Identity
-    │
-    ▼
-RBAC Permissions
-    │
-    ▼
-Exploitation
-    │
-    ▼
-Impact
-    │
-    ▼
-Remediation
-```
-
-L'objectif est de comprendre comment une vulnérabilité initialement limitée peut devenir critique lorsqu'elle est combinée à une mauvaise configuration IAM.
-
----
-
-## Semaine 7 — Custom Vulnerable Azure Lab
-
-La dernière partie consiste à construire mon propre environnement Azure volontairement vulnérable.
-
-```text
-                    INTERNET
-                       │
-                       ▼
-                  Linux VM
-                       │
-               Managed Identity
-                       │
-            ┌──────────┴──────────┐
-            │                     │
-      Storage Account         Key Vault
-            │                     │
-      Fake Documents         Fake Secrets
-            │                     │
-            └─────── RBAC ────────┘
-```
-
-Plusieurs mauvaises configurations sont introduites volontairement.
-
-Un mini pentest est ensuite réalisé :
-
-```text
-Recon
-  ↓
-Discovery
-  ↓
-Initial Access
-  ↓
-Identity Enumeration
-  ↓
-RBAC Enumeration
-  ↓
-Resource Access
-  ↓
-Privilege Analysis
-  ↓
-Impact
-  ↓
-Remediation
-  ↓
-Retest
-```
-
-Cette partie aboutit à la rédaction d'un rapport final.
+**Livrable** — Un rapport final avec le comparatif avant/après, les contrôles revérifiés et les limites de l'analyse statique. La validation se déroule en local, sans portail Azure, compte cloud ou déploiement.
 
 ---
 
@@ -453,9 +344,8 @@ azure-security-lab/
 │   ├── week-02/
 │   ├── week-03/
 │   ├── week-04/
-│   ├── azuregoat/
-│   └── custom-vulnerable-lab/
-│
+│   └── azuregoat/
+││
 ├── security/
 │   ├── misconfigurations.md
 │   ├── attack-paths.md
@@ -469,7 +359,8 @@ azure-security-lab/
 │   └── architecture.png
 │
 └── terraform/
-    └── README.md
+    ├── README.md
+    └── azuregoat/
 ```
 
 ---
@@ -523,7 +414,8 @@ Vulnerable Configuration
 - Linux
 - SSH
 - Git / GitHub
-- Terraform *(bonus)*
+- Terraform
+- Checkov
 
 ---
 
@@ -539,30 +431,4 @@ Aucun secret, token ou identifiant Azure réel ne doit être publié dans ce rep
 
 # Résultat attendu
 
-À la fin du projet, je dois être capable d'analyser une chaîne telle que :
-
-```text
-VM compromise
-      ↓
-Managed Identity
-      ↓
-Access Token
-      ↓
-RBAC Permissions
-      ↓
-Azure Resources
-      ↓
-Potential Impact
-```
-
-et de déterminer :
-
-- quelles permissions possède l'identité compromise ;
-- quelles ressources deviennent accessibles ;
-- si une élévation de privilèges est possible ;
-- quel est l'impact potentiel ;
-- comment réduire les permissions ;
-- comment corriger la configuration ;
-- comment vérifier la remédiation.
-
-L'objectif final est ainsi de passer d'une compréhension générale d'Azure à une **approche offensive et défensive de la sécurité Cloud**.
+À la fin du projet, je dois être capable de lire une configuration Terraform Azure, d'évaluer les risques liés au stockage, au réseau et aux identités, puis de proposer et vérifier des remédiations. Le rapport final distingue les résultats de l'analyse statique des validations qui nécessiteraient un environnement Azure opérationnel.
