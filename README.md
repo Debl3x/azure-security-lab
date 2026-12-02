@@ -316,52 +316,23 @@ Les tentatives de déploiement du modèle officiel et de son fork sont document�
 
 **Première moitié de semaine.** Auditer les deux configurations Terraform d'AzureGoat à partir des [sources épinglées](terraform/azuregoat/README.md). Utiliser Checkov et une revue du code pour documenter trois constats sur le stockage, le réseau ou les permissions. Retester au moins une correction sur une copie locale.
 
-**Deuxième moitié de semaine.** Commencer les exercices hébergés pour poursuivre la pratique malgré les restrictions rencontrées sur Azure for Students. Choisir un premier exercice de l'[Advent of Cyber 2026](https://tryhackme.com/adventofcyber26), lancé le 1er décembre.
+**Deuxième moitié de semaine.** Poursuivre la pratique sur des plateformes hébergées à la suite du blocage sur Azure for Students.
 
-## Semaine 7 — Exercices pratiques et bilan Cloud
+En parallèle, le programme prévoit un suivi quotidien de l'[Advent of Cyber 2026](https://tryhackme.com/adventofcyber26) sur TryHackMe, **du 1er au 18 décembre inclus**, date de fin du projet.
 
-Sélectionner des activités gratuites de [TryHackMe Advent of Cyber](https://tryhackme.com/adventofcyber26) et de [HTB Academy Tier 0](https://help.hackthebox.com/en/articles/12256202-introduction-to-htb-academy). Privilégier les exercices qui recoupent les sujets du projet, notamment le réseau, les accès ou l'analyse de journaux, selon le catalogue disponible.
+## Semaine 7 — Analyse SOC, Blue Team et bilan
 
-**Livrable** — Un bilan court avec les résultats de l'audit et du retest Terraform, les exercices effectivement terminés et les liens concrets avec les contrôles de sécurité cloud étudiés.
+Continuer l'Advent of Cyber chaque jour jusqu'à la clôture du projet. Sur Hack The Box, privilégier les exercices d'analyse SOC et Blue Team, en particulier la lecture de journaux, le triage d'alertes et l'investigation. Choisir les modules gratuits [HTB Academy Tier 0](https://help.hackthebox.com/en/articles/12256202-introduction-to-htb-academy) et les Sherlocks accessibles selon le catalogue et les droits du compte.
+
+**Livrable** — Un bilan court avec les résultats de l'audit et du retest Terraform, les activités TryHackMe et HTB effectivement terminées et leurs liens avec les contrôles de sécurité étudiés.
 
 ---
 
-# Structure du repository
+# Structure du dépôt
 
-```text
-azure-security-lab/
-│
-├── README.md
-│
-├── docs/
-│   ├── architecture.md
-│   ├── resources.md
-│   ├── notes.md
-│   └── commands.md
-│
-├── labs/
-│   ├── week-01/
-│   ├── week-02/
-│   ├── week-03/
-│   ├── week-04/
-│   └── azuregoat/
-││
-├── security/
-│   ├── misconfigurations.md
-│   ├── attack-paths.md
-│   └── remediation.md
-│
-├── reports/
-│   ├── month-01-mini-audit.md
-│   └── final-pentest-report.md
-│
-├── diagrams/
-│   └── architecture.png
-│
-└── terraform/
-    ├── README.md
-    └── azuregoat/
-```
+- `docs/week-01/` à `docs/week-05/` pour les notes hebdomadaires.
+- `labs/week-01/` à `labs/week-04/` et `labs/azuregoat/` pour les comptes rendus pratiques.
+- [`terraform/azuregoat/`](terraform/azuregoat/README.md) pour les références Terraform des deux versions d'AzureGoat et les consignes d'audit local.
 
 ---
 
@@ -416,6 +387,7 @@ Vulnerable Configuration
 - Git / GitHub
 - Terraform
 - Checkov
+- TryHackMe et Hack The Box
 
 ---
 
