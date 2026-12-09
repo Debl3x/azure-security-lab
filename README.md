@@ -314,7 +314,7 @@ Les tentatives de déploiement du modèle officiel et de son fork sont document�
 
 ## Semaine 6 — Audit Terraform et transition vers les exercices hébergés
 
-**Première moitié de semaine.** Auditer les deux configurations Terraform d'AzureGoat à partir des [sources épinglées](terraform/azuregoat/README.md). Utiliser Checkov et une revue du code pour documenter trois constats sur le stockage, le réseau ou les permissions. Retester au moins une correction sur une copie locale.
+**Première moitié de semaine.** Audit des deux configurations Terraform épinglées d’AzureGoat avec Checkov et une revue manuelle. Le [rapport de semaine 6](docs/week-06/terraform-audit.md) documente trois constats sur le stockage, le réseau et les permissions, ainsi que les retests locaux du stockage et du SSH.
 
 **Deuxième moitié de semaine.** Poursuivre la pratique sur des plateformes hébergées à la suite du blocage sur Azure for Students.
 
