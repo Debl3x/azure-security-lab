@@ -316,13 +316,11 @@ Les tentatives de déploiement du modèle officiel et de son fork sont document�
 
 **Première moitié de semaine.** Audit des deux configurations Terraform épinglées d’AzureGoat avec Checkov et une revue manuelle. Le [rapport de semaine 6](docs/week-06/terraform-audit.md) documente trois constats sur le stockage, le réseau et les permissions, ainsi que les retests locaux du stockage et du SSH.
 
-**Deuxième moitié de semaine.** Poursuivre la pratique sur des plateformes hébergées à la suite du blocage sur Azure for Students.
+**Deuxième moitié de semaine.** Commencer le module Blue Team [Security Incident Reporting](https://academy.hackthebox.com/course/preview/security-incident-reporting) sur HTB Academy (Tier 0). En parallèle, poursuivre les exercices de l’[Advent of Cyber 2026](https://tryhackme.com/adventofcyber26) sur TryHackMe qui restent à faire et réserver des créneaux pour rédiger le rapport final et préparer les slides.
 
-En parallèle, le programme prévoit un suivi quotidien de l'[Advent of Cyber 2026](https://tryhackme.com/adventofcyber26) sur TryHackMe, **du 1er au 18 décembre inclus**, date de fin du projet.
+## Semaine 7 — Blue Team, rendus et bilan
 
-## Semaine 7 — Analyse SOC, Blue Team et bilan
-
-Continuer l'Advent of Cyber chaque jour jusqu'à la clôture du projet. Sur Hack The Box, privilégier les exercices d'analyse SOC et Blue Team, en particulier la lecture de journaux, le triage d'alertes et l'investigation. Choisir les modules gratuits [HTB Academy Tier 0](https://help.hackthebox.com/en/articles/12256202-introduction-to-htb-academy) et les Sherlocks accessibles selon le catalogue et les droits du compte.
+Poursuivre le module **Security Incident Reporting** et avancer sur les exercices d’Advent of Cyber encore à faire jusqu’à la clôture du projet le 18 décembre. Prévoir du temps pour finaliser et relire le **rapport à rendre le 15 décembre**, puis finaliser les **slides à rendre le 16 décembre**.
 
 **Livrable** — Un bilan court avec les résultats de l'audit et du retest Terraform, les activités TryHackMe et HTB effectivement terminées et leurs liens avec les contrôles de sécurité étudiés.
 
