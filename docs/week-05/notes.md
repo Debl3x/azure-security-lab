@@ -14,4 +14,4 @@ L'objectif était de déployer le module 1 dans Azure for Students et de vérifi
 
 **Bilan :** aucune région autorisée sur cet abonnement ne correspondait aux régions acceptées par Azure Automation pour l'offre Student. Le dernier essai a également rencontré un quota VM de 0 vCPU et un manque de capacité Cosmos DB. Le déploiement complet est bloqué et le blog reste non validé.
 
-La suite du projet prévoit un audit local de ces configurations Terraform et des exercices hébergés. [Programme des semaines 6 et 7](../../README.md#bloc-2--audit-et-durcissement-cloud)
+La [revue Terraform de la semaine 6](../week-06/terraform-audit.md) reprend les deux versions du modèle.
