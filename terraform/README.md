@@ -1,3 +1,7 @@
 # Infrastructure Terraform
 
-Le [dossier AzureGoat](azuregoat/README.md) regroupe les références aux configurations Terraform du projet officiel et du fork testés en semaine 5. Ces sources servent de base à l'audit statique prévu en semaine 6.
+[Accueil](../README.md)
+
+1. [Révisions des modèles INE et gasbugs](azuregoat/README.md)
+2. [Résultats des quatre tentatives de déploiement](../labs/azuregoat/exercise-01-deploy-azuregoat.md)
+3. [Analyse statique et corrections vérifiées avec Checkov](../docs/week-06/terraform-audit.md)

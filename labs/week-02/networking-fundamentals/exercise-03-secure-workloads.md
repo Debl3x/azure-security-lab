@@ -137,4 +137,4 @@ Le test `curl` vers `www.microsoft.com` établit une connexion TCP sur le port 4
 
 Ce Guided Project m'a permis de manipuler **VNet peering, ASG, NSG, Azure Firewall, routes personnalisées et DNS privé** dans une même architecture.
 
-Les captures documentent les ressources et configurations principales. Les tests de connectivité, de filtrage et de résolution DNS **restent à réaliser séparément**, avant de considérer la sécurisation du lab comme validée.
+Les captures 47 à 49 confirment la connectivité ICMP et la résolution DNS privée. La connexion TCP vers le port 443 aboutit, puis la négociation TLS échoue. Il faudrait consulter les routes effectives et les journaux du pare-feu pour déterminer la cause de cet échec.
